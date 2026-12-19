@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090b0f" />
+    <meta name="description" content="Explore accessible 3D tours of Smithsonian collection objects." />
+    <title>Accessible Smithsonian — 3D Collection Explorer</title>
+    <link rel="preconnect" href="https://3d-api.si.edu" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      href="https://cdn.jsdelivr.net/gh/smithsonian/dpo-voyager@latest/assets/fonts/fonts.css"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-e5ib1ZDU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Clud6ftq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#model-stage">Skip to the 3D model</a>
+
+    <header class="topbar">
+      <button class="brand" id="home-button" type="button" aria-label="Return to the first model">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">ACCESSIBLE SMITHSONIAN</span>
+          <span class="brand-sub">Collection in three dimensions</span>
+        </span>
+      </button>
+      <div class="topbar-tools">
+        <button id="catalogue-toggle" class="toolbar-button" type="button" aria-controls="catalogue" aria-expanded="true">
+          Collection
+        </button>
+        <button id="easy-button" class="toolbar-button" type="button" aria-haspopup="dialog">
+          Accessible Smithsonian
+        </button>
+        <button id="help-button" class="icon-button" type="button" aria-label="Open keyboard help">?</button>
+      </div>
+    </header>
+
+    <main class="workspace" hidden>
+      <aside id="catalogue" class="catalogue panel" aria-labelledby="catalogue-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SMITHSONIAN OPEN ACCESS</p>
+            <h1 id="catalogue-title">Collection objects</h1>
+          </div>
+          <button id="catalogue-close" class="icon-button small" type="button" aria-label="Close collection panel">×</button>
+        </div>
+        <label class="search-label" for="model-search">
+          <span>Find an object</span>
+          <input id="model-search" type="search" autocomplete="off" placeholder="Search the collection" />
+        </label>
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+        <div id="model-list" class="model-list" role="listbox" aria-label="Smithsonian 3D models"></div>
+        <div class="catalogue-credit">
+          Models and metadata are provided through Smithsonian Open Access.
+        </div>
+      </aside>
+
+      <section id="model-stage" class="model-stage" aria-labelledby="model-title">
+        <div class="stage-heading">
+          <div class="stage-title-wrap">
+            <p id="model-kicker" class="eyebrow"></p>
+            <h2 id="model-title">Woolly Mammoth</h2>
+            <p id="model-summary" class="model-summary"></p>
+          </div>
+          <div class="stage-actions">
+            <button id="previous-model" class="text-button" type="button">Previous object</button>
+            <button id="next-model" class="text-button" type="button">Next object</button>
+          </div>
+        </div>
+
+        <div id="viewer-shell" class="viewer-shell">
+          <div id="voyager-host"></div>
+          <div id="viewer-loading" class="viewer-loading" role="status" aria-live="polite">
+            <span class="loader-line" aria-hidden="true"></span>
+            <p>Preparing the 3D object…</p>
+          </div>
+          <div id="viewer-error" class="viewer-error" role="alert" hidden>
+            <h3>The 3D object could not be loaded</h3>
+            <p>Please check your connection and try again.</p>
+            <button id="retry-model" class="primary-button" type="button">Try again</button>
+          </div>
+        </div>
+
+        <section class="tour-dock panel" aria-labelledby="tour-label">
+          <div class="tour-copy">
+            <p id="tour-label" class="eyebrow">FIRST GUIDED TOUR</p>
+            <h3 id="tour-title">Start the tour</h3>
+            <p id="tour-step-copy">Explore this object from a carefully selected viewpoint.</p>
+          </div>
+          <div class="tour-progress-block">
+            <div class="tour-progress-meta">
+              <span id="tour-position">Ready</span>
+              <span id="tour-count"></span>
+            </div>
+            <div class="tour-progress" aria-hidden="true"><span id="tour-progress-fill"></span></div>
+          </div>
+          <div class="tour-controls" aria-label="Guided tour controls">
+            <button id="tour-start" class="primary-button" type="button">Start tour</button>
+            <button id="tour-previous" class="text-button" type="button" disabled>Previous</button>
+            <button id="tour-repeat" class="text-button" type="button" disabled>Repeat view</button>
+            <button id="tour-next" class="text-button" type="button" disabled>Next</button>
+            <button id="viewer-reset" class="icon-button" type="button" aria-label="Reset 3D view" title="Reset view">↺</button>
+          </div>
+        </section>
+
+        <footer class="stage-footer">
+          <span>Drag to rotate · Scroll or pinch to zoom</span>
+          <a id="source-link" href="https://3d.si.edu/" target="_blank" rel="noopener noreferrer">View on Smithsonian 3D</a>
+        </footer>
+      </section>
+    </main>
+
+    <section id="easy-dialog" class="easy-dialog" role="dialog" aria-modal="true" aria-labelledby="easy-title" tabindex="-1" hidden>
+      <div class="easy-card">
+        <div class="easy-header">
+          <div>
+            <h2 id="easy-title">Accessible Smithsonian</h2>
+          </div>
+        </div>
+        <p class="easy-intro">With large controls and no rush. You choose what you explore next!</p>
+        <p class="easy-hint"><kbd>Space</kbd> move to the next choice <span aria-hidden="true">·</span> <kbd>Enter</kbd> choose</p>
+        <div id="easy-choices" class="easy-choices">
+          <button class="easy-choice green" type="button" data-easy-action="next-model">
+            <span aria-hidden="true">◎</span><span>Next Object</span>
+          </button>
+          <button class="easy-choice teal" type="button" data-easy-action="start-tour">
+            <span aria-hidden="true">▶</span><span>Start the Tour</span>
+          </button>
+          <button class="easy-choice blue" type="button" data-easy-action="next-step">
+            <span aria-hidden="true">→</span><span>Next Tour View</span>
+          </button>
+          <button class="easy-choice orange" type="button" data-easy-action="repeat">
+            <span aria-hidden="true">↻</span><span>Repeat This View</span>
+          </button>
+          <button class="easy-choice plum" type="button" data-easy-action="speech">
+            <span aria-hidden="true">♪</span><span>Spoken Labels</span><strong id="speech-value">Off</strong>
+          </button>
+          <button class="easy-choice slate" type="button" data-easy-action="close">
+            <span aria-hidden="true">↩</span><span>Return to Explorer</span>
+          </button>
+        </div>
+        <div id="easy-settings" class="easy-choices" hidden>
+          <button id="start-exploring" class="easy-choice green" type="button" data-easy-action="settings-back">
+            <span aria-hidden="true">→</span><span>Start Exploring</span>
+          </button>
+          <button class="easy-choice teal" type="button" data-easy-action="toggle-speech">
+            <span aria-hidden="true">♪</span><span>Spoken Labels</span><strong id="settings-speech-value">Off</strong>
+          </button>
+          <button class="easy-choice blue" type="button" data-easy-action="toggle-autoscan">
+            <span aria-hidden="true">↻</span><span>Automatic Scan</span><strong id="settings-autoscan-value">Off</strong>
+          </button>
+          <button class="easy-choice green" type="button" data-easy-action="toggle-motion">
+            <span aria-hidden="true">◎</span><span>Calm Motion</span><strong id="settings-motion-value">Off</strong>
+          </button>
+          <button class="easy-choice plum" type="button" data-easy-action="cycle-speed">
+            <span aria-hidden="true">⚡</span><span>Scan Speed</span><strong id="settings-speed-value">Medium</strong>
+          </button>
+          <button id="settings-back" class="easy-choice slate" type="button" data-easy-action="settings-back">
+            <span aria-hidden="true">←</span><span>Back</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="switch-object-label" class="switch-object-label" hidden>
+      <span id="switch-object-title">Woolly Mammoth</span>
+      <small id="switch-object-detail">Fossil specimen</small>
+    </div>
+
+    <section id="switch-subtitle" class="switch-subtitle" aria-live="polite" aria-atomic="true" hidden>
+      <p id="switch-subtitle-text"></p>
+    </section>
+
+    <nav id="switch-dock" class="switch-dock" aria-label="Switch control choices" hidden>
+      <button class="switch-control green" type="button" data-switch-action="next-model">
+        <span aria-hidden="true">◎</span><span>Next Object</span>
+      </button>
+      <button class="switch-control blue" type="button" data-switch-action="previous-model">
+        <span aria-hidden="true">◉</span><span>Previous Object</span>
+      </button>
+      <button class="switch-control teal" id="switch-tour-start" type="button" data-switch-action="tour-start">
+        <span aria-hidden="true">▶</span><span>Start Tour</span>
+      </button>
+      <button class="switch-control blue" id="switch-tour-next" type="button" data-switch-action="tour-next">
+        <span aria-hidden="true">→</span><span>Continue</span>
+      </button>
+      <button class="switch-control orange" id="switch-pause" type="button" data-switch-action="pause">
+        <span aria-hidden="true">Ⅱ</span><span>Pause</span>
+      </button>
+      <button class="switch-control plum" type="button" data-switch-action="menu">
+        <span aria-hidden="true">⚙</span><span>Settings</span>
+      </button>
+      <button class="switch-control slate" id="switch-skip-sentence" type="button" data-switch-action="skip-sentence">
+        <span aria-hidden="true">↠</span><span>Skip Sentence</span>
+      </button>
+    </nav>
+
+    <section id="help-dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+      <div class="modal-card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KEYBOARD &amp; VIEWER HELP</p>
+            <h2 id="help-title">Explore at your pace</h2>
+          </div>
+          <button id="help-close" class="icon-button small" type="button" aria-label="Close help">×</button>
+        </div>
+        <dl class="shortcut-list">
+          <div><dt><kbd>T</kbd></dt><dd>Start the first tour</dd></div>
+          <div><dt><kbd>]</kbd> / <kbd>[</kbd></dt><dd>Next / previous tour view</dd></div>
+          <div><dt><kbd>R</kbd></dt><dd>Reset the current 3D view</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Open Accessible Smithsonian</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Close an open panel</dd></div>
+        </dl>
+        <p class="modal-note">Use the buttons or standard keyboard focus to move through the interface. Voyager's 3D canvas supports pointer, touch, and trackpad navigation.</p>
+      </div>
+    </section>
+
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  </body>
+</html>
+

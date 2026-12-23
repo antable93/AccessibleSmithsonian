@@ -12,10 +12,14 @@
       href="https://cdn.jsdelivr.net/gh/smithsonian/dpo-voyager@latest/assets/fonts/fonts.css"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.css"
+    />
     <script type="module" crossorigin src="./assets/index-e5ib1ZDU.js?v=bella"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Clud6ftq.css">
   </head>
-  <body>
+  <body class="initial-settings">
     <a class="skip-link" href="#model-stage">Skip to the 3D model</a>
 
     <header class="topbar">
@@ -114,7 +118,7 @@
       </section>
     </main>
 
-    <section id="easy-dialog" class="easy-dialog" role="dialog" aria-modal="true" aria-labelledby="easy-title" tabindex="-1" hidden>
+    <section id="easy-dialog" class="easy-dialog" role="dialog" aria-modal="true" aria-labelledby="easy-title" tabindex="-1">
       <div class="easy-card">
         <div class="easy-header">
           <div>
@@ -123,7 +127,7 @@
         </div>
         <p class="easy-intro">With large controls and no rush. You choose what you explore next!</p>
         <p class="easy-hint"><kbd>Space</kbd> move to the next choice <span aria-hidden="true">·</span> <kbd>Enter</kbd> choose</p>
-        <div id="easy-choices" class="easy-choices">
+        <div id="easy-choices" class="easy-choices" hidden>
           <button class="easy-choice green" type="button" data-easy-action="next-model">
             <span aria-hidden="true">◎</span><span>Next Object</span>
           </button>
@@ -143,7 +147,7 @@
             <span aria-hidden="true">↩</span><span>Return to Explorer</span>
           </button>
         </div>
-        <div id="easy-settings" class="easy-choices" hidden>
+        <div id="easy-settings" class="easy-choices">
           <button id="start-exploring" class="easy-choice green" type="button" data-easy-action="settings-back">
             <span aria-hidden="true">→</span><span>Start Exploring</span>
           </button>
@@ -159,7 +163,7 @@
           <button class="easy-choice plum" type="button" data-easy-action="cycle-speed">
             <span aria-hidden="true">⚡</span><span>Scan Speed</span><strong id="settings-speed-value">Medium</strong>
           </button>
-          <button id="settings-back" class="easy-choice slate" type="button" data-easy-action="settings-back">
+          <button id="settings-back" class="easy-choice slate" type="button" data-easy-action="settings-back" hidden>
             <span aria-hidden="true">←</span><span>Back</span>
           </button>
         </div>
@@ -221,6 +225,16 @@
 
     <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
+    <script src="https://narbehouse.github.io/bennyshub/shared/safe-audio.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/platform.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/choice-scan.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/voice-manager.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/communication-channel.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/communication-speech.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/scan-manager.js"></script>
+    <script src="https://narbehouse.github.io/bennyshub/shared/ios-audio-fix.js"></script>
   </body>
 </html>
 
